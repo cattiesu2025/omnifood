@@ -25,7 +25,11 @@
     "prisma": "^5.22.0",
     "zod": "^4.3.6"
   },
+  "prisma": {
+    "seed": "ts-node prisma/seed.ts"
+  },
   "devDependencies": {
+    "ts-node": "^10.9.2",
     "@types/bcrypt": "^6.0.0",
     "@types/cookie-parser": "^1.4.6",
     "@types/cors": "^2.8.17",

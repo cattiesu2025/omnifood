@@ -6,6 +6,8 @@ import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
 
 import authRoutes from './routes/auth';
+import mealsRoutes from './routes/meals';
+import adminRoutes from './routes/admin';
 
 dotenv.config();
 
@@ -25,6 +27,8 @@ app.use(cookieParser());
 
 // Routes
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/meals', mealsRoutes);
+app.use('/api/v1/admin', adminRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req: Request, res: Response) => {
