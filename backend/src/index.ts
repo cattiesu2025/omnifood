@@ -5,6 +5,8 @@ import morgan from 'morgan';
 import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
 
+import authRoutes from './routes/auth';
+
 dotenv.config();
 
 const app = express();
@@ -21,17 +23,15 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
+// Routes
+app.use('/api/v1/auth', authRoutes);
+
 // Health check endpoint
-app.get('/health', (req: Request, res: Response) => {
+app.get('/api/health', (req: Request, res: Response) => {
   res.status(200).json({
     status: 'ok',
     timestamp: new Date().toISOString(),
   });
-});
-
-// API routes placeholder
-app.get('/api', (req: Request, res: Response) => {
-  res.json({ message: 'Omnifood API v1' });
 });
 
 // 404 handler
@@ -46,7 +46,7 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+  console.log(`Server running on http://localhost:${PORT}`);
 });
 
 export default app;
