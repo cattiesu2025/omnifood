@@ -1,0 +1,5 @@
+{
+  "name": "omnifood",
+  "private": true,
+  "workspaces": ["frontend", "backend"]
+}
