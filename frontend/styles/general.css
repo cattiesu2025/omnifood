@@ -63,7 +63,7 @@ html {
 }
 
 body {
-  font-family: "Rubik", sans-serif;
+  font-family: var(--font-rubik), "Rubik", sans-serif;
   line-height: 1;
   font-weight: 400;
   color: #555;

@@ -1,0 +1,4 @@
+/* Import existing styles */
+@import '../styles/general.css';
+@import '../styles/style.css';
+@import '../styles/queries.css';
