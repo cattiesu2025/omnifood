@@ -24,14 +24,23 @@ Rebuild the Omnifood landing page with React (Next.js) and add a full backend fo
 
 ```
 omnifood/
+├── static/                   # Static HTML landing page
+│   ├── css/                  # CSS files (general, style, queries, auth)
+│   ├── img -> ../frontend/public/img  # Symlink to shared images
+│   ├── js/                   # JavaScript files
+│   ├── index.html            # Landing page
+│   ├── login.html            # Static login page
+│   └── register.html         # Static register page
+│
 ├── frontend/                 # Next.js app (Vercel)
 │   ├── app/                  # App router pages
-│   │   ├── page.tsx          # Landing page (index.html converted)
+│   │   ├── page.tsx          # Landing page (React version)
 │   │   ├── (auth)/           # Login, register
 │   │   ├── account/          # User pages (protected)
 │   │   ├── admin/            # Admin panel (protected)
 │   │   └── checkout/         # Stripe checkout flow
 │   ├── components/           # Reusable UI components
+│   ├── public/img/           # Static images (shared with static/)
 │   └── lib/                  # Utilities, API client, hooks
 │
 ├── backend/                  # Express API (Railway/Render)
@@ -43,7 +52,7 @@ omnifood/
 │   │   └── services/         # Stripe, email, etc.
 │   └── prisma/               # Database schema & migrations
 │
-└── shared/                   # Shared types (optional)
+└── docs/                     # Documentation and plans
 ```
 
 ---

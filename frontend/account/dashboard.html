@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/general.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/account.css" />
+    <title>Dashboard - Omnifood</title>
+  </head>
+  <body>
+    <header class="header">
+      <a href="../index.html">
+        <img class="logo" alt="Omnifood logo" src="../img/omnifood-logo.png" />
+      </a>
+      <nav class="main-nav">
+        <ul class="main-nav-list">
+          <li><a class="main-nav-link" href="dashboard.html">Dashboard</a></li>
+          <li><a class="main-nav-link" href="orders.html">Orders</a></li>
+          <li><a class="main-nav-link" href="subscription.html">Subscription</a></li>
+          <li><a class="main-nav-link" href="settings.html">Settings</a></li>
+          <li><a class="main-nav-link nav-cta" href="#" id="logout-btn">Logout</a></li>
+        </ul>
+      </nav>
+      <button class="btn-mobile-nav">
+        <ion-icon class="icon-mobile-nav" name="menu-outline"></ion-icon>
+        <ion-icon class="icon-mobile-nav" name="close-outline"></ion-icon>
+      </button>
+    </header>
+
+    <main class="account-layout">
+      <aside class="account-sidebar">
+        <ul class="account-sidebar-nav">
+          <li>
+            <a href="dashboard.html" class="account-sidebar-link active">
+              <ion-icon name="grid-outline"></ion-icon>
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="orders.html" class="account-sidebar-link">
+              <ion-icon name="receipt-outline"></ion-icon>
+              My Orders
+            </a>
+          </li>
+          <li>
+            <a href="subscription.html" class="account-sidebar-link">
+              <ion-icon name="card-outline"></ion-icon>
+              Subscription
+            </a>
+          </li>
+          <li>
+            <a href="settings.html" class="account-sidebar-link">
+              <ion-icon name="settings-outline"></ion-icon>
+              Settings
+            </a>
+          </li>
+          <div class="account-sidebar-divider"></div>
+          <li>
+            <a href="#" class="account-sidebar-link" id="sidebar-logout">
+              <ion-icon name="log-out-outline"></ion-icon>
+              Logout
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <div class="account-main">
+        <div class="account-header">
+          <h1 class="account-title">Welcome back, <span id="user-name">User</span>!</h1>
+          <p class="account-subtitle">Here's what's happening with your Omnifood subscription</p>
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="dashboard-cards">
+          <div class="dashboard-card">
+            <div class="dashboard-card-header">
+              <span class="dashboard-card-title">Current Plan</span>
+              <div class="dashboard-card-icon orange">
+                <ion-icon name="restaurant-outline"></ion-icon>
+              </div>
+            </div>
+            <div class="dashboard-card-value" id="current-plan">—</div>
+            <div class="dashboard-card-label" id="plan-meals">No active subscription</div>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="dashboard-card-header">
+              <span class="dashboard-card-title">Next Delivery</span>
+              <div class="dashboard-card-icon green">
+                <ion-icon name="calendar-outline"></ion-icon>
+              </div>
+            </div>
+            <div class="dashboard-card-value" id="next-delivery">—</div>
+            <div class="dashboard-card-label" id="delivery-meals">No upcoming orders</div>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="dashboard-card-header">
+              <span class="dashboard-card-title">This Month</span>
+              <div class="dashboard-card-icon blue">
+                <ion-icon name="stats-chart-outline"></ion-icon>
+              </div>
+            </div>
+            <div class="dashboard-card-value" id="meals-count">0</div>
+            <div class="dashboard-card-label">meals delivered</div>
+          </div>
+        </div>
+
+        <!-- Upcoming Orders Section -->
+        <div class="dashboard-section">
+          <div class="dashboard-section-header">
+            <h2 class="dashboard-section-title">Upcoming Orders</h2>
+            <a href="orders.html" class="btn btn--small btn--outline">View All</a>
+          </div>
+
+          <div id="upcoming-orders">
+            <div class="loading">
+              <div class="spinner"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Actions Section -->
+        <div class="dashboard-section" id="no-subscription" style="display: none;">
+          <div class="empty-state">
+            <ion-icon name="restaurant-outline" class="empty-state-icon"></ion-icon>
+            <h3 class="empty-state-title">No Active Subscription</h3>
+            <p class="empty-state-text">Start your healthy eating journey with Omnifood today!</p>
+            <a href="../index.html#pricing" class="btn btn--full">Choose a Plan</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="../js/account.js"></script>
+  </body>
+</html>

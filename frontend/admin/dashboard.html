@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/general.css" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/admin.css" />
+    <title>Admin Dashboard - Omnifood</title>
+  </head>
+  <body>
+    <header class="header">
+      <a href="../index.html">
+        <img class="logo" alt="Omnifood logo" src="../img/omnifood-logo.png" />
+      </a>
+      <nav class="main-nav">
+        <ul class="main-nav-list">
+          <li><a class="main-nav-link" href="dashboard.html">Dashboard</a></li>
+          <li><a class="main-nav-link" href="meals.html">Meals</a></li>
+          <li><a class="main-nav-link" href="orders.html">Orders</a></li>
+          <li><a class="main-nav-link" href="users.html">Users</a></li>
+          <li><a class="main-nav-link nav-cta" href="#" id="logout-btn">Logout</a></li>
+        </ul>
+      </nav>
+      <button class="btn-mobile-nav">
+        <ion-icon class="icon-mobile-nav" name="menu-outline"></ion-icon>
+        <ion-icon class="icon-mobile-nav" name="close-outline"></ion-icon>
+      </button>
+    </header>
+
+    <main class="admin-layout">
+      <aside class="admin-sidebar">
+        <ul class="admin-sidebar-nav">
+          <li>
+            <a href="dashboard.html" class="admin-sidebar-link active">
+              <ion-icon name="grid-outline"></ion-icon>
+              Dashboard
+            </a>
+          </li>
+          <li>
+            <a href="meals.html" class="admin-sidebar-link">
+              <ion-icon name="restaurant-outline"></ion-icon>
+              Meals
+            </a>
+          </li>
+          <li>
+            <a href="orders.html" class="admin-sidebar-link">
+              <ion-icon name="receipt-outline"></ion-icon>
+              Orders
+            </a>
+          </li>
+          <li>
+            <a href="users.html" class="admin-sidebar-link">
+              <ion-icon name="people-outline"></ion-icon>
+              Users
+            </a>
+          </li>
+          <div class="admin-sidebar-divider"></div>
+          <li>
+            <a href="#" class="admin-sidebar-link" id="sidebar-logout">
+              <ion-icon name="log-out-outline"></ion-icon>
+              Logout
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <div class="admin-main">
+        <div class="admin-header">
+          <h1 class="admin-title">Dashboard</h1>
+          <p class="admin-subtitle">Welcome back, Admin!</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <span class="stat-card-title">Total Subscribers</span>
+              <div class="stat-card-icon subscribers">
+                <ion-icon name="people-outline"></ion-icon>
+              </div>
+            </div>
+            <div class="stat-value" id="stat-subscribers">-</div>
+            <div class="stat-change" id="stat-subscribers-detail">Loading...</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <span class="stat-card-title">Revenue (Month)</span>
+              <div class="stat-card-icon revenue">
+                <ion-icon name="cash-outline"></ion-icon>
+              </div>
+            </div>
+            <div class="stat-value" id="stat-revenue">-</div>
+            <div class="stat-change" id="stat-revenue-detail">Loading...</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <span class="stat-card-title">Orders (Week)</span>
+              <div class="stat-card-icon orders">
+                <ion-icon name="receipt-outline"></ion-icon>
+              </div>
+            </div>
+            <div class="stat-value" id="stat-orders">-</div>
+            <div class="stat-change" id="stat-orders-detail">Loading...</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-card-header">
+              <span class="stat-card-title">Active Meals</span>
+              <div class="stat-card-icon meals">
+                <ion-icon name="restaurant-outline"></ion-icon>
+              </div>
+            </div>
+            <div class="stat-value" id="stat-meals">-</div>
+            <div class="stat-change" id="stat-meals-detail">Loading...</div>
+          </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="admin-section">
+          <div class="admin-section-header">
+            <h2 class="admin-section-title">Recent Orders</h2>
+            <a href="orders.html" class="btn btn--small btn--outline">View All</a>
+          </div>
+
+          <div id="recent-orders-container">
+            <div class="loading">
+              <div class="spinner"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="admin-section">
+          <div class="admin-section-header">
+            <h2 class="admin-section-title">Recent Activity</h2>
+          </div>
+
+          <div class="activity-feed" id="activity-feed">
+            <div class="loading">
+              <div class="spinner"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="../js/admin.js"></script>
+  </body>
+</html>

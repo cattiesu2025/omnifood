@@ -24,9 +24,14 @@ export const register = async (req: Request, res: Response) => {
 
     const passwordHash = await bcrypt.hash(password, 12)
 
+    // Split name into firstName and lastName
+    const nameParts = name.trim().split(' ')
+    const firstName = nameParts[0]
+    const lastName = nameParts.slice(1).join(' ') || ''
+
     const user = await prisma.user.create({
-      data: { email, passwordHash, name },
-      select: { id: true, email: true, name: true, role: true },
+      data: { email, passwordHash, firstName, lastName },
+      select: { id: true, email: true, firstName: true, lastName: true },
     })
 
     const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET!, {
@@ -34,7 +39,13 @@ export const register = async (req: Request, res: Response) => {
     })
 
     res.cookie('token', token, COOKIE_OPTIONS)
-    res.status(201).json({ user })
+    res.status(201).json({
+      user: {
+        id: user.id,
+        email: user.email,
+        name: `${user.firstName} ${user.lastName}`.trim(),
+      }
+    })
   } catch (error) {
     console.error('Register error:', error)
     res.status(500).json({ error: 'Registration failed' })
@@ -66,7 +77,7 @@ export const login = async (req: Request, res: Response) => {
       user: {
         id: user.id,
         email: user.email,
-        name: user.name,
+        name: `${user.firstName} ${user.lastName}`.trim(),
         role: user.role,
       },
     })
@@ -85,9 +96,18 @@ export const me = async (req: AuthRequest, res: Response) => {
   try {
     const user = await prisma.user.findUnique({
       where: { id: req.user!.id },
-      select: { id: true, email: true, name: true, role: true, phone: true },
+      select: { id: true, email: true, firstName: true, lastName: true, phone: true, role: true },
     })
-    res.json({ user })
+    if (!user) {
+      res.status(404).json({ error: 'User not found' })
+      return
+    }
+    res.json({
+      user: {
+        ...user,
+        name: `${user.firstName} ${user.lastName}`.trim(),
+      }
+    })
   } catch (error) {
     console.error('Me error:', error)
     res.status(500).json({ error: 'Failed to get user' })

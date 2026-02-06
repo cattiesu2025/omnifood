@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/general.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/account.css" />
+    <title>Subscribe - Omnifood</title>
+  </head>
+  <body>
+    <header class="header">
+      <a href="index.html">
+        <img class="logo" alt="Omnifood logo" src="img/omnifood-logo.png" />
+      </a>
+      <nav class="main-nav">
+        <ul class="main-nav-list">
+          <li><a class="main-nav-link" href="index.html#how">How it works</a></li>
+          <li><a class="main-nav-link" href="index.html#meals">Meals</a></li>
+          <li><a class="main-nav-link" href="index.html#testimonials">Testimonials</a></li>
+          <li><a class="main-nav-link" href="index.html#pricing">Pricing</a></li>
+          <li><a class="main-nav-link" href="login.html">Login</a></li>
+          <li><a class="main-nav-link nav-cta" href="register.html">Try for free</a></li>
+        </ul>
+      </nav>
+      <button class="btn-mobile-nav">
+        <ion-icon class="icon-mobile-nav" name="menu-outline"></ion-icon>
+        <ion-icon class="icon-mobile-nav" name="close-outline"></ion-icon>
+      </button>
+    </header>
+
+    <main class="checkout-main">
+      <!-- Plan Selection (default view) -->
+      <section class="checkout-section" id="plan-selection">
+        <div class="checkout-container">
+          <h1 class="heading-secondary">Choose Your Plan</h1>
+          <p class="checkout-subtitle">Start eating healthy with Omnifood today</p>
+
+          <div class="plan-grid">
+            <div class="plan-card" data-plan="starter">
+              <h3 class="plan-name">Starter</h3>
+              <p class="plan-price"><span>$399</span> / month</p>
+              <ul class="plan-features">
+                <li><ion-icon name="checkmark-outline"></ion-icon> 1 meal per day</li>
+                <li><ion-icon name="checkmark-outline"></ion-icon> Order from 11am to 9pm</li>
+                <li><ion-icon name="checkmark-outline"></ion-icon> Delivery is free</li>
+              </ul>
+              <button class="btn btn--full btn--outline checkout-btn" data-plan="starter">
+                Select Starter
+              </button>
+            </div>
+
+            <div class="plan-card featured" data-plan="complete">
+              <div class="plan-badge">Best Value</div>
+              <h3 class="plan-name">Complete</h3>
+              <p class="plan-price"><span>$649</span> / month</p>
+              <ul class="plan-features">
+                <li><ion-icon name="checkmark-outline"></ion-icon> 2 meals per day</li>
+                <li><ion-icon name="checkmark-outline"></ion-icon> Order 24/7</li>
+                <li><ion-icon name="checkmark-outline"></ion-icon> Delivery is free</li>
+                <li><ion-icon name="checkmark-outline"></ion-icon> Get access to latest recipes</li>
+              </ul>
+              <button class="btn btn--full checkout-btn" data-plan="complete">
+                Select Complete
+              </button>
+            </div>
+          </div>
+
+          <div id="checkout-error" class="error-message" style="display: none; margin-top: 2rem;"></div>
+          <div id="checkout-loading" class="loading" style="display: none; margin-top: 2rem;">
+            <div class="spinner"></div>
+            <p>Redirecting to payment...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Success Message -->
+      <section class="checkout-section checkout-result" id="checkout-success" style="display: none;">
+        <div class="checkout-container">
+          <div class="result-icon success">
+            <ion-icon name="checkmark-circle-outline"></ion-icon>
+          </div>
+          <h1 class="heading-secondary">Welcome to Omnifood!</h1>
+          <p class="checkout-subtitle">Your subscription is now active. Get ready for delicious, healthy meals!</p>
+          <a href="account/dashboard.html" class="btn btn--full">Go to Dashboard</a>
+        </div>
+      </section>
+
+      <!-- Canceled Message -->
+      <section class="checkout-section checkout-result" id="checkout-canceled" style="display: none;">
+        <div class="checkout-container">
+          <div class="result-icon canceled">
+            <ion-icon name="close-circle-outline"></ion-icon>
+          </div>
+          <h1 class="heading-secondary">Checkout Canceled</h1>
+          <p class="checkout-subtitle">No worries! Your payment was not processed. Feel free to try again when you're ready.</p>
+          <button class="btn btn--full" id="try-again-btn">Try Again</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container grid grid--footer">
+        <div class="logo-col">
+          <a href="index.html" class="footer-logo">
+            <img class="logo" alt="Omnifood logo" src="img/omnifood-logo.png" />
+          </a>
+          <ul class="social-links">
+            <li>
+              <a href="#" class="footer-link">
+                <ion-icon name="logo-instagram" class="social-icon"></ion-icon>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="footer-link">
+                <ion-icon name="logo-facebook" class="social-icon"></ion-icon>
+              </a>
+            </li>
+            <li>
+              <a href="#" class="footer-link">
+                <ion-icon name="logo-twitter" class="social-icon"></ion-icon>
+              </a>
+            </li>
+          </ul>
+          <p class="copyright">
+            Copyright &copy; <span class="year">2027</span> by Omnifood, Inc. All rights reserved.
+          </p>
+        </div>
+        <div class="address-col">
+          <p class="footer-heading">Contact us</p>
+          <address class="contacts">
+            <p class="address">623 Harrison St., 2nd Floor, San Francisco, CA 94107</p>
+            <p>
+              <a class="footer-link" href="tel:415-201-6370">415-201-6370</a><br />
+              <a class="footer-link" href="mailto:hello@omnifood.com">hello@omnifood.com</a>
+            </p>
+          </address>
+        </div>
+        <nav class="nav-col">
+          <p class="footer-heading">Account</p>
+          <ul class="footer-nav">
+            <li><a class="footer-link" href="register.html">Create account</a></li>
+            <li><a class="footer-link" href="login.html">Sign in</a></li>
+            <li><a class="footer-link" href="#">iOS app</a></li>
+            <li><a class="footer-link" href="#">Android app</a></li>
+          </ul>
+        </nav>
+        <nav class="nav-col">
+          <p class="footer-heading">Company</p>
+          <ul class="footer-nav">
+            <li><a class="footer-link" href="#">About Omnifood</a></li>
+            <li><a class="footer-link" href="#">For Business</a></li>
+            <li><a class="footer-link" href="#">Cooking partners</a></li>
+            <li><a class="footer-link" href="#">Careers</a></li>
+          </ul>
+        </nav>
+        <nav class="nav-col">
+          <p class="footer-heading">Resources</p>
+          <ul class="footer-nav">
+            <li><a class="footer-link" href="#">Recipe directory</a></li>
+            <li><a class="footer-link" href="#">Help center</a></li>
+            <li><a class="footer-link" href="#">Privacy & terms</a></li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/checkout.js"></script>
+  </body>
+</html>
