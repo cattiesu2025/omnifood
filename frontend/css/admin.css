@@ -1,61 +1,10 @@
 /* Admin Pages Styles */
 
-/* Layout - reuse account layout styles */
-.admin-layout {
-  display: grid;
-  grid-template-columns: 26rem 1fr;
-  min-height: calc(100vh - 9.6rem);
-}
-
-.admin-sidebar {
-  background-color: #1a1a2e;
-  padding: 3.2rem 0;
-}
-
-.admin-sidebar-nav {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-}
-
-.admin-sidebar-link {
-  display: flex;
-  align-items: center;
-  gap: 1.2rem;
-  padding: 1.6rem 2.4rem;
-  font-size: 1.6rem;
-  color: #aaa;
-  text-decoration: none;
-  transition: all 0.3s;
-  border-left: 3px solid transparent;
-}
-
-.admin-sidebar-link:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: #fff;
-}
-
-.admin-sidebar-link.active {
-  background-color: rgba(230, 126, 34, 0.2);
-  color: #e67e22;
-  border-left-color: #e67e22;
-  font-weight: 600;
-}
-
-.admin-sidebar-link ion-icon {
-  font-size: 2rem;
-}
-
-.admin-sidebar-divider {
-  height: 1px;
-  background-color: rgba(255, 255, 255, 0.1);
-  margin: 1.6rem 2.4rem;
-}
-
+/* Layout */
 .admin-main {
   background-color: #f9fafb;
   padding: 3.2rem 4.8rem;
-  overflow-y: auto;
+  min-height: calc(100vh - 9.6rem);
 }
 
 .admin-header {
@@ -599,14 +548,6 @@
 }
 
 @media (max-width: 59em) {
-  .admin-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .admin-sidebar {
-    display: none;
-  }
-
   .admin-main {
     padding: 2.4rem;
   }
