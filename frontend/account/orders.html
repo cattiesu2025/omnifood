@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -21,11 +21,14 @@
       </a>
       <nav class="main-nav">
         <ul class="main-nav-list">
-          <li><a class="main-nav-link" href="dashboard.html">Dashboard</a></li>
           <li><a class="main-nav-link" href="orders.html">Orders</a></li>
-          <li><a class="main-nav-link" href="subscription.html">Subscription</a></li>
+          <li>
+            <a class="main-nav-link" href="subscription.html">Subscription</a>
+          </li>
           <li><a class="main-nav-link" href="settings.html">Settings</a></li>
-          <li><a class="main-nav-link nav-cta" href="#" id="logout-btn">Logout</a></li>
+          <li>
+            <a class="main-nav-link nav-cta" href="#" id="logout-btn">Logout</a>
+          </li>
         </ul>
       </nav>
       <button class="btn-mobile-nav">
@@ -35,53 +38,158 @@
     </header>
 
     <main class="account-main">
-        <div class="account-header">
-          <h1 class="account-title">My Orders</h1>
-          <p class="account-subtitle">View and manage your meal deliveries</p>
+      <div class="account-header">
+        <h1 class="account-title">
+          Welcome back, <span id="user-name">User</span>!
+        </h1>
+        <p class="account-subtitle">
+          <span id="user-plan">Plan</span> expires in
+          <span id="user-plan-expires-days">Plan</span>.
+        </p>
+      </div>
+
+      <!-- Meal Plan Section -->
+      <div class="dashboard-section">
+        <div class="week-navigation">
+          <button class="week-nav-btn" id="prev-week" disabled>
+            <ion-icon name="chevron-back-outline"></ion-icon>
+          </button>
+          <div class="week-display">
+            <span id="week-range">Loading...</span>
+            <span class="week-label" id="week-label"></span>
+          </div>
+          <button class="week-nav-btn" id="next-week">
+            <ion-icon name="chevron-forward-outline"></ion-icon>
+          </button>
         </div>
 
-        <!-- Upcoming Orders Section -->
-        <div class="dashboard-section">
-          <div class="dashboard-section-header">
-            <h2 class="dashboard-section-title">Upcoming Deliveries</h2>
-          </div>
-
-          <div id="upcoming-orders">
-            <div class="loading">
-              <div class="spinner"></div>
-            </div>
+        <div id="week-meals">
+          <div class="loading">
+            <div class="spinner"></div>
           </div>
         </div>
+      </div>
 
-        <!-- Order History Section -->
-        <div class="dashboard-section">
-          <div class="dashboard-section-header">
-            <h2 class="dashboard-section-title">Order History</h2>
-          </div>
+      <!-- Order History Section -->
+      <div class="dashboard-section">
+        <div class="dashboard-section-header">
+          <h2 class="dashboard-section-title">Order History</h2>
+        </div>
 
-          <div id="order-history">
-            <div class="loading">
-              <div class="spinner"></div>
-            </div>
+        <div id="order-history">
+          <div class="loading">
+            <div class="spinner"></div>
           </div>
         </div>
+      </div>
     </main>
 
-    <!-- Order Details Modal -->
-    <div class="modal-overlay" id="order-modal">
+    <!-- Order View Modal (read-only) -->
+    <div class="modal-overlay" id="order-view-modal">
       <div class="modal">
         <div class="modal-header">
-          <h3 class="modal-title">Order Details</h3>
-          <button class="modal-close" id="modal-close">&times;</button>
+          <h3 class="modal-title" id="view-modal-title">Order Details</h3>
+          <button class="modal-close" id="view-modal-close">&times;</button>
         </div>
-        <div id="modal-content">
-          <!-- Order details will be loaded here -->
+        <div id="view-modal-content">
+          <div class="loading" id="view-modal-loading">
+            <div class="spinner"></div>
+          </div>
+          <div id="view-modal-body" style="display: none">
+            <div class="order-view-info">
+              <div class="order-view-row">
+                <span class="order-view-label">Delivery Date</span>
+                <span class="order-view-value" id="view-delivery-date"></span>
+              </div>
+              <div class="order-view-row">
+                <span class="order-view-label">Status</span>
+                <span class="order-status" id="view-status"></span>
+              </div>
+              <div class="order-view-row">
+                <span class="order-view-label">Delivery Address</span>
+                <span class="order-view-value" id="view-address"></span>
+              </div>
+            </div>
+            <div class="order-view-meals">
+              <h4 class="order-view-meals-title">Meals</h4>
+              <div class="order-view-meals-list" id="view-meals-list"></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Order Customization Modal -->
+    <div class="modal-overlay" id="order-modal">
+      <div class="modal modal--large">
+        <div class="modal-header">
+          <h3 class="modal-title" id="modal-title">Customize Order</h3>
+          <button class="modal-close" id="modal-close">&times;</button>
+        </div>
+        <div id="modal-content">
+          <!-- Loading state -->
+          <div class="loading" id="modal-loading">
+            <div class="spinner"></div>
+          </div>
+
+          <!-- Modal body (hidden while loading) -->
+          <div id="modal-body" style="display: none">
+            <!-- Address selection section -->
+            <div class="customize-section" id="address-section">
+              <h4 class="customize-section-title">Delivery Address</h4>
+              <div id="address-container">
+                <!-- Address dropdown or empty state inserted here -->
+              </div>
+            </div>
+
+            <!-- Selected meals section -->
+            <div class="customize-section">
+              <h4 class="customize-section-title">
+                Your Selection (<span id="selected-count">0</span> of
+                <span id="required-count">0</span> meals)
+              </h4>
+              <div class="selected-meals-grid" id="selected-meals">
+                <!-- Selected meal cards inserted here -->
+              </div>
+            </div>
+
+            <!-- Available meals section -->
+            <div class="customize-section">
+              <h4 class="customize-section-title">Available Meals</h4>
+              <div class="available-meals-grid" id="available-meals">
+                <!-- Available meal cards inserted here -->
+              </div>
+            </div>
+
+            <!-- Error message -->
+            <p
+              class="error-message"
+              id="customize-error"
+              style="display: none"
+            ></p>
+
+            <!-- Action buttons -->
+            <div class="modal-actions">
+              <button class="btn btn--outline" id="customize-cancel">
+                Cancel
+              </button>
+              <button class="btn btn--full" id="customize-save" disabled>
+                Save Changes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
     <script src="../js/account.js"></script>
   </body>
 </html>

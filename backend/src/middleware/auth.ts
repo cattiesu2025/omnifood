@@ -49,7 +49,7 @@ export const requireAdmin = (
   res: Response,
   next: NextFunction
 ) => {
-  if (req.user?.role !== 'ADMIN') {
+  if (req.user?.role !== 'admin') {
     res.status(403).json({ error: 'Admin access required' })
     return
   }

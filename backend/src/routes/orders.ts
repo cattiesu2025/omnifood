@@ -4,6 +4,7 @@ import {
   getUpcomingOrders,
   getOrder,
   updateOrder,
+  createOrder,
 } from '../controllers/orders'
 import { validate } from '../middleware/validate'
 import { authenticate } from '../middleware/auth'
@@ -16,6 +17,7 @@ router.use(authenticate)
 
 router.get('/', getOrders)
 router.get('/upcoming', getUpcomingOrders)
+router.post('/', createOrder)
 router.get('/:id', getOrder)
 router.patch('/:id', validate(updateOrderSchema), updateOrder)
 

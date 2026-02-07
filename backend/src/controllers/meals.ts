@@ -108,12 +108,25 @@ export const deleteMeal = async (req: Request, res: Response) => {
   try {
     const { id } = req.params
 
-    await prisma.meal.update({
-      where: { id },
-      data: { isAvailable: false },
+    // Check if meal has been ordered
+    const orderCount = await prisma.orderItem.count({
+      where: { mealId: id },
     })
 
-    res.json({ message: 'Meal deleted' })
+    if (orderCount > 0) {
+      // Soft delete if meal has orders (preserve history)
+      await prisma.meal.update({
+        where: { id },
+        data: { isAvailable: false },
+      })
+      res.json({ message: 'Meal marked unavailable (has order history)' })
+    } else {
+      // Hard delete if no orders
+      await prisma.meal.delete({
+        where: { id },
+      })
+      res.json({ message: 'Meal deleted' })
+    }
   } catch (error) {
     console.error('Delete meal error:', error)
     res.status(500).json({ error: 'Failed to delete meal' })

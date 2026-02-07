@@ -114,15 +114,35 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label for="meal-category">Category</label>
-              <select id="meal-category" required>
-                <option value="">Select category</option>
-                <option value="Vegetarian">Vegetarian</option>
-                <option value="Vegan">Vegan</option>
-                <option value="Meat">Meat</option>
-                <option value="Fish">Fish</option>
-                <option value="Paleo">Paleo</option>
-              </select>
+              <label>Categories</label>
+              <div class="category-accordion" id="category-accordion">
+                <button type="button" class="category-accordion-toggle" id="category-toggle">
+                  <span id="category-display">Select categories</span>
+                  <ion-icon name="chevron-down-outline"></ion-icon>
+                </button>
+                <div class="category-accordion-content" id="category-content">
+                  <label class="category-checkbox">
+                    <input type="checkbox" name="meal-category" value="Vegetarian" />
+                    <span>Vegetarian</span>
+                  </label>
+                  <label class="category-checkbox">
+                    <input type="checkbox" name="meal-category" value="Vegan" />
+                    <span>Vegan</span>
+                  </label>
+                  <label class="category-checkbox">
+                    <input type="checkbox" name="meal-category" value="Meat" />
+                    <span>Meat</span>
+                  </label>
+                  <label class="category-checkbox">
+                    <input type="checkbox" name="meal-category" value="Fish" />
+                    <span>Fish</span>
+                  </label>
+                  <label class="category-checkbox">
+                    <input type="checkbox" name="meal-category" value="Paleo" />
+                    <span>Paleo</span>
+                  </label>
+                </div>
+              </div>
             </div>
             <div class="form-group">
               <label for="meal-calories">Calories</label>

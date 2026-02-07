@@ -8,6 +8,9 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '')
 
 const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3001'
 
+// Check if we're in mock mode (no valid Stripe key)
+const isMockMode = !process.env.STRIPE_SECRET_KEY || process.env.STRIPE_SECRET_KEY.includes('your_stripe')
+
 // Get available plans (public)
 export const getPlans = async (_req: Request, res: Response) => {
   const plans = Object.entries(PLANS).map(([key, plan]) => ({
@@ -40,6 +43,26 @@ export const createCheckout = async (req: AuthRequest, res: Response) => {
     }
 
     const planConfig = PLANS[plan]
+
+    // Mock mode: skip Stripe and create subscription directly
+    if (isMockMode) {
+      const subscription = await prisma.subscription.create({
+        data: {
+          userId,
+          plan,
+          mealsPerWeek: planConfig.mealsPerWeek,
+          status: 'active',
+          currentPeriodEnd: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days
+        },
+      })
+
+      console.log('Mock mode: Created subscription', subscription.id)
+      res.json({
+        sessionId: `mock_${subscription.id}`,
+        url: successUrl || `${FRONTEND_URL}/checkout.html?success=true`,
+      })
+      return
+    }
 
     // Get or create Stripe customer
     let user = await prisma.user.findUnique({ where: { id: userId } })

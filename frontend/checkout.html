@@ -35,45 +35,82 @@
       </button>
     </header>
 
-    <main class="checkout-main">
+    <main class="section-pricing checkout-main">
       <!-- Plan Selection (default view) -->
       <section class="checkout-section" id="plan-selection">
-        <div class="checkout-container">
-          <h1 class="heading-secondary">Choose Your Plan</h1>
-          <p class="checkout-subtitle">Start eating healthy with Omnifood today</p>
+        <div class="container">
+          <span class="subheading">Choose Your Plan</span>
+          <h2 class="heading-secondary">Start eating healthy with Omnifood today</h2>
+        </div>
 
-          <div class="plan-grid">
-            <div class="plan-card" data-plan="starter">
-              <h3 class="plan-name">Starter</h3>
-              <p class="plan-price"><span>$399</span> / month</p>
-              <ul class="plan-features">
-                <li><ion-icon name="checkmark-outline"></ion-icon> 1 meal per day</li>
-                <li><ion-icon name="checkmark-outline"></ion-icon> Order from 11am to 9pm</li>
-                <li><ion-icon name="checkmark-outline"></ion-icon> Delivery is free</li>
-              </ul>
-              <button class="btn btn--full btn--outline checkout-btn" data-plan="starter">
-                Select Starter
-              </button>
-            </div>
-
-            <div class="plan-card featured" data-plan="complete">
-              <div class="plan-badge">Best Value</div>
-              <h3 class="plan-name">Complete</h3>
-              <p class="plan-price"><span>$649</span> / month</p>
-              <ul class="plan-features">
-                <li><ion-icon name="checkmark-outline"></ion-icon> 2 meals per day</li>
-                <li><ion-icon name="checkmark-outline"></ion-icon> Order 24/7</li>
-                <li><ion-icon name="checkmark-outline"></ion-icon> Delivery is free</li>
-                <li><ion-icon name="checkmark-outline"></ion-icon> Get access to latest recipes</li>
-              </ul>
-              <button class="btn btn--full checkout-btn" data-plan="complete">
-                Select Complete
-              </button>
+        <div class="container grid grid--2-cols margin-bootom-md">
+          <div class="pricing-plan pricing-plan--starter" data-plan="starter">
+            <header class="plan-header">
+              <p class="plan-name">Starter</p>
+              <p class="plan-price"><span>$</span>399</p>
+              <p class="plan-text">per month. That's just $13 per meal!</p>
+            </header>
+            <ul class="list">
+              <li class="list-item">
+                <ion-icon class="list-icon" name="checkmark-outline"></ion-icon>
+                <span>1 meal per day</span>
+              </li>
+              <li class="list-item">
+                <ion-icon class="list-icon" name="checkmark-outline"></ion-icon>
+                <span>Order from 11am to 9pm</span>
+              </li>
+              <li class="list-item">
+                <ion-icon class="list-icon" name="checkmark-outline"></ion-icon>
+                <span>Delivery is free</span>
+              </li>
+              <li class="list-item">
+                <ion-icon class="list-icon" name="close-outline"></ion-icon>
+              </li>
+            </ul>
+            <div class="plan-sign-up">
+              <button class="btn btn--full checkout-btn" data-plan="starter">Select Starter</button>
             </div>
           </div>
 
-          <div id="checkout-error" class="error-message" style="display: none; margin-top: 2rem;"></div>
-          <div id="checkout-loading" class="loading" style="display: none; margin-top: 2rem;">
+          <div class="pricing-plan pricing-plan--complete" data-plan="complete">
+            <header class="plan-header">
+              <p class="plan-name">Complete</p>
+              <p class="plan-price"><span>$</span>649</p>
+              <p class="plan-text">per month. That's just $11 per meal!</p>
+            </header>
+            <ul class="list">
+              <li class="list-item">
+                <ion-icon class="list-icon" name="checkmark-outline"></ion-icon>
+                <span><strong>2 meals</strong> per day</span>
+              </li>
+              <li class="list-item">
+                <ion-icon class="list-icon" name="checkmark-outline"></ion-icon>
+                <span>Order <strong>24/7</strong></span>
+              </li>
+              <li class="list-item">
+                <ion-icon class="list-icon" name="checkmark-outline"></ion-icon>
+                <span>Delivery is free</span>
+              </li>
+              <li class="list-item">
+                <ion-icon class="list-icon" name="checkmark-outline"></ion-icon>
+                <span>Get access to latest recipes</span>
+              </li>
+            </ul>
+            <div class="plan-sign-up">
+              <button class="btn btn--full checkout-btn" data-plan="complete">Select Complete</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="container grid">
+          <aside class="plan-details">
+            Prices include all applicable taxes. You can cancel at any time.
+          </aside>
+        </div>
+
+        <div class="container" style="text-align: center; margin-top: 2.4rem;">
+          <div id="checkout-error" class="error-message" style="display: none;"></div>
+          <div id="checkout-loading" class="loading" style="display: none;">
             <div class="spinner"></div>
             <p>Redirecting to payment...</p>
           </div>
@@ -82,26 +119,22 @@
 
       <!-- Success Message -->
       <section class="checkout-section checkout-result" id="checkout-success" style="display: none;">
-        <div class="checkout-container">
-          <div class="result-icon success">
-            <ion-icon name="checkmark-circle-outline"></ion-icon>
-          </div>
-          <h1 class="heading-secondary">Welcome to Omnifood!</h1>
-          <p class="checkout-subtitle">Your subscription is now active. Get ready for delicious, healthy meals!</p>
-          <a href="account/dashboard.html" class="btn btn--full">Go to Dashboard</a>
+        <div class="result-icon success">
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
         </div>
+        <h2 class="heading-secondary">Welcome to Omnifood!</h2>
+        <p class="checkout-subtitle">Your subscription is now active. Get ready for delicious, healthy meals!</p>
+        <a href="account/subscription.html" class="btn btn--full">View My Subscription</a>
       </section>
 
       <!-- Canceled Message -->
       <section class="checkout-section checkout-result" id="checkout-canceled" style="display: none;">
-        <div class="checkout-container">
-          <div class="result-icon canceled">
-            <ion-icon name="close-circle-outline"></ion-icon>
-          </div>
-          <h1 class="heading-secondary">Checkout Canceled</h1>
-          <p class="checkout-subtitle">No worries! Your payment was not processed. Feel free to try again when you're ready.</p>
-          <button class="btn btn--full" id="try-again-btn">Try Again</button>
+        <div class="result-icon canceled">
+          <ion-icon name="close-circle-outline"></ion-icon>
         </div>
+        <h2 class="heading-secondary">Checkout Canceled</h2>
+        <p class="checkout-subtitle">No worries! Your payment was not processed. Feel free to try again when you're ready.</p>
+        <button class="btn btn--full" id="try-again-btn">Try Again</button>
       </section>
     </main>
 

@@ -1,6 +1,3 @@
-// API Base URL
-const API_URL = 'http://localhost:3001/api/v1';
-
 // DOM Elements
 const planSelection = document.getElementById('plan-selection');
 const checkoutSuccess = document.getElementById('checkout-success');
@@ -71,8 +68,14 @@ async function createCheckout(plan) {
       throw new Error(data.error || 'Failed to create checkout session');
     }
 
-    // Redirect to Stripe checkout
-    if (data.url) {
+    // Check if this is a mock/direct subscription (no Stripe redirect needed)
+    if (data.sessionId && data.sessionId.startsWith('mock_')) {
+      // Show success directly - subscription was created
+      checkoutLoading.style.display = 'none';
+      planSelection.style.display = 'none';
+      checkoutSuccess.style.display = 'block';
+    } else if (data.url) {
+      // Redirect to Stripe checkout
       window.location.href = data.url;
     } else {
       throw new Error('No checkout URL received');

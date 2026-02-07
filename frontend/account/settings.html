@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -22,11 +22,14 @@
       </a>
       <nav class="main-nav">
         <ul class="main-nav-list">
-          <li><a class="main-nav-link" href="dashboard.html">Dashboard</a></li>
           <li><a class="main-nav-link" href="orders.html">Orders</a></li>
-          <li><a class="main-nav-link" href="subscription.html">Subscription</a></li>
+          <li>
+            <a class="main-nav-link" href="subscription.html">Subscription</a>
+          </li>
           <li><a class="main-nav-link" href="settings.html">Settings</a></li>
-          <li><a class="main-nav-link nav-cta" href="#" id="logout-btn">Logout</a></li>
+          <li>
+            <a class="main-nav-link nav-cta" href="#" id="logout-btn">Logout</a>
+          </li>
         </ul>
       </nav>
       <button class="btn-mobile-nav">
@@ -36,91 +39,146 @@
     </header>
 
     <main class="account-main">
-        <div class="account-header">
-          <h1 class="account-title">Settings</h1>
-          <p class="account-subtitle">Manage your profile and preferences</p>
+      <div class="account-header">
+        <h1 class="account-title">Settings</h1>
+        <p class="account-subtitle">Manage your profile and preferences</p>
+      </div>
+
+      <!-- Profile Section -->
+      <div class="dashboard-section">
+        <div class="dashboard-section-header">
+          <h2 class="dashboard-section-title">Profile Information</h2>
         </div>
 
-        <!-- Profile Section -->
-        <div class="dashboard-section">
-          <div class="dashboard-section-header">
-            <h2 class="dashboard-section-title">Profile Information</h2>
+        <form id="profile-form" class="account-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                placeholder="John"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                placeholder="Doe"
+                required
+              />
+            </div>
           </div>
 
-          <form id="profile-form" class="account-form">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="firstName">First Name</label>
-                <input type="text" id="firstName" name="firstName" placeholder="John" required />
-              </div>
-              <div class="form-group">
-                <label for="lastName">Last Name</label>
-                <input type="text" id="lastName" name="lastName" placeholder="Doe" required />
-              </div>
-            </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="john@example.com"
+              required
+            />
+          </div>
 
-            <div class="form-group">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" placeholder="john@example.com" required />
-            </div>
+          <div class="form-group">
+            <label for="phone">Phone (optional)</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="+1 (555) 000-0000"
+            />
+          </div>
 
-            <div class="form-group">
-              <label for="phone">Phone (optional)</label>
-              <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" />
-            </div>
+          <div
+            id="profile-error"
+            class="error-message"
+            style="display: none"
+          ></div>
+          <div
+            id="profile-success"
+            class="success-message"
+            style="display: none"
+          ></div>
 
-            <div id="profile-error" class="error-message" style="display: none;"></div>
-            <div id="profile-success" class="success-message" style="display: none;"></div>
+          <button type="submit" class="btn btn--full">Save Changes</button>
+        </form>
+      </div>
 
-            <button type="submit" class="btn btn--full">Save Changes</button>
-          </form>
+      <!-- Password Section -->
+      <div class="dashboard-section">
+        <div class="dashboard-section-header">
+          <h2 class="dashboard-section-title">Change Password</h2>
         </div>
 
-        <!-- Password Section -->
-        <div class="dashboard-section">
-          <div class="dashboard-section-header">
-            <h2 class="dashboard-section-title">Change Password</h2>
+        <form id="password-form" class="account-form">
+          <div class="form-group">
+            <label for="currentPassword">Current Password</label>
+            <input
+              type="password"
+              id="currentPassword"
+              name="currentPassword"
+              required
+            />
           </div>
 
-          <form id="password-form" class="account-form">
-            <div class="form-group">
-              <label for="currentPassword">Current Password</label>
-              <input type="password" id="currentPassword" name="currentPassword" required />
-            </div>
+          <div class="form-group">
+            <label for="newPassword">New Password</label>
+            <input
+              type="password"
+              id="newPassword"
+              name="newPassword"
+              minlength="8"
+              required
+            />
+          </div>
 
-            <div class="form-group">
-              <label for="newPassword">New Password</label>
-              <input type="password" id="newPassword" name="newPassword" minlength="8" required />
-            </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm New Password</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              required
+            />
+          </div>
 
-            <div class="form-group">
-              <label for="confirmPassword">Confirm New Password</label>
-              <input type="password" id="confirmPassword" name="confirmPassword" required />
-            </div>
+          <div
+            id="password-error"
+            class="error-message"
+            style="display: none"
+          ></div>
+          <div
+            id="password-success"
+            class="success-message"
+            style="display: none"
+          ></div>
 
-            <div id="password-error" class="error-message" style="display: none;"></div>
-            <div id="password-success" class="success-message" style="display: none;"></div>
+          <button type="submit" class="btn btn--full">Update Password</button>
+        </form>
+      </div>
 
-            <button type="submit" class="btn btn--full">Update Password</button>
-          </form>
+      <!-- Addresses Section -->
+      <div class="dashboard-section">
+        <div class="dashboard-section-header">
+          <h2 class="dashboard-section-title">Delivery Addresses</h2>
+          <button class="btn btn--small btn--outline" id="add-address-btn">
+            <ion-icon name="add-outline"></ion-icon>
+            Add Address
+          </button>
         </div>
 
-        <!-- Addresses Section -->
-        <div class="dashboard-section">
-          <div class="dashboard-section-header">
-            <h2 class="dashboard-section-title">Delivery Addresses</h2>
-            <button class="btn btn--small btn--outline" id="add-address-btn">
-              <ion-icon name="add-outline"></ion-icon>
-              Add Address
-            </button>
-          </div>
-
-          <div id="addresses-container">
-            <div class="loading">
-              <div class="spinner"></div>
-            </div>
+        <div id="addresses-container">
+          <div class="loading">
+            <div class="spinner"></div>
           </div>
         </div>
+      </div>
     </main>
 
     <!-- Add/Edit Address Modal -->
@@ -135,34 +193,74 @@
 
           <div class="form-group">
             <label for="street">Street Address</label>
-            <input type="text" id="street" name="street" placeholder="123 Main St" required />
+            <input
+              type="text"
+              id="street"
+              name="street"
+              placeholder="123 Main St"
+              required
+            />
           </div>
 
           <div class="form-row">
             <div class="form-group">
               <label for="city">City</label>
-              <input type="text" id="city" name="city" placeholder="San Francisco" required />
+              <input
+                type="text"
+                id="city"
+                name="city"
+                placeholder="San Francisco"
+                required
+              />
             </div>
             <div class="form-group">
               <label for="state">State</label>
-              <input type="text" id="state" name="state" placeholder="CA" required />
+              <input
+                type="text"
+                id="state"
+                name="state"
+                placeholder="CA"
+                required
+              />
             </div>
           </div>
 
           <div class="form-group">
             <label for="zipCode">Zip Code</label>
-            <input type="text" id="zipCode" name="zipCode" placeholder="94107" required />
+            <input
+              type="text"
+              id="zipCode"
+              name="zipCode"
+              placeholder="94107"
+              required
+            />
           </div>
 
-          <div class="form-group" style="flex-direction: row; align-items: center;">
-            <input type="checkbox" id="isDefault" name="isDefault" style="width: auto; margin-right: 1rem;" />
-            <label for="isDefault" style="margin: 0;">Set as default address</label>
+          <div
+            class="form-group"
+            style="flex-direction: row; align-items: center"
+          >
+            <input
+              type="checkbox"
+              id="isDefault"
+              name="isDefault"
+              style="width: auto; margin-right: 1rem"
+            />
+            <label for="isDefault" style="margin: 0"
+              >Set as default address</label
+            >
           </div>
 
-          <div id="address-error" class="error-message" style="display: none;"></div>
+          <div
+            id="address-error"
+            class="error-message"
+            style="display: none"
+          ></div>
 
           <div class="modal-actions">
-            <button type="button" class="btn btn--outline" id="address-cancel">Cancel</button>
+            <button type="button" class="btn btn--outline" id="address-cancel">
+              Cancel
+            </button>
             <button type="submit" class="btn btn--full">Save Address</button>
           </div>
         </form>
@@ -176,8 +274,9 @@
           <h3 class="modal-title">Delete Address?</h3>
           <button class="modal-close" id="delete-modal-close">&times;</button>
         </div>
-        <p style="font-size: 1.6rem; color: #555; margin-bottom: 1.6rem;">
-          Are you sure you want to delete this address? This action cannot be undone.
+        <p style="font-size: 1.6rem; color: #555; margin-bottom: 1.6rem">
+          Are you sure you want to delete this address? This action cannot be
+          undone.
         </p>
         <div class="modal-actions">
           <button class="btn btn--outline" id="delete-modal-no">Cancel</button>
@@ -186,8 +285,14 @@
       </div>
     </div>
 
-    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
     <script src="../js/account.js"></script>
   </body>
 </html>

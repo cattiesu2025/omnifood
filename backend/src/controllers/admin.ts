@@ -164,6 +164,14 @@ export const getOrderById = async (req: Request, res: Response) => {
             meal: true,
           },
         },
+        address: {
+          select: {
+            street: true,
+            city: true,
+            state: true,
+            zipCode: true,
+          },
+        },
       },
     })
 

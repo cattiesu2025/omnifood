@@ -220,18 +220,21 @@ POST   /webhooks/stripe        # Handle Stripe events
 ### Customer Pages
 
 **account/dashboard.html**
+
 - Welcome message with user's name
 - Quick stats: current plan, next delivery date, meals this week
 - Quick links to Orders, Subscription, Settings
 - If no subscription: prominent CTA to subscribe
 
 **account/orders.html**
+
 - "Upcoming Orders" section: next 7 days of deliveries
 - Each order shows: delivery date, meals included, status
 - "Customize" button (disabled if within 48hr cutoff)
 - "Order History" section: past orders
 
 **account/subscription.html**
+
 - Current plan display (Starter/Complete) with price
 - "Change Plan" button → Stripe proration
 - "Pause Subscription" → skip next billing cycle
@@ -239,6 +242,7 @@ POST   /webhooks/stripe        # Handle Stripe events
 - Billing history
 
 **account/settings.html**
+
 - Edit name, phone, email
 - Change password (current + new)
 - Manage delivery addresses (add/edit/delete, set default)
@@ -246,12 +250,14 @@ POST   /webhooks/stripe        # Handle Stripe events
 ### Admin Pages
 
 **admin/dashboard.html**
+
 - Total subscribers (active/paused/cancelled)
 - Revenue this month
 - Orders this week by status
 - Recent activity feed
 
 **admin/meals.html**
+
 - Table: name, category, calories, tags, status
 - "Add Meal" button → modal form
 - Each row: Edit, Toggle availability, Delete
@@ -259,12 +265,14 @@ POST   /webhooks/stripe        # Handle Stripe events
 - Image upload
 
 **admin/orders.html**
+
 - Table: order ID, customer, delivery date, status, total
 - Filters: by status, by date range, by customer
 - Click → order details with meal list
 - Update status dropdown
 
 **admin/users.html**
+
 - Table: name, email, subscription status, joined date
 - Search by name/email
 - Click → user details (view only)
@@ -274,21 +282,33 @@ POST   /webhooks/stripe        # Handle Stripe events
 ## Stripe Integration
 
 ### Plans
-| Plan | Price | Meals/Day |
-|------|-------|-----------|
-| Starter | $399/mo | 1 meal |
-| Complete | $649/mo | 2 meals |
+
+| Plan     | Price   | Meals/Day |
+| -------- | ------- | --------- |
+| Starter  | $399/mo | 1 meal    |
+| Complete | $649/mo | 2 meals   |
 
 ### Checkout Flow
+
 1. User clicks "Subscribe" → `/checkout.html`
 2. Selects plan (Starter or Complete)
 3. Frontend calls `POST /subscriptions/checkout`
+
+**With Stripe (Production):**
 4. Backend creates Stripe Checkout Session
 5. Frontend redirects to Stripe hosted checkout
 6. User completes payment
 7. Stripe redirects to `/checkout.html?success=true`
+8. Success message shown, user clicks to go to subscription page
+
+**Mock Mode (Development without Stripe key):**
+4. Backend creates subscription directly in database
+5. Returns `sessionId: "mock_..."` to indicate mock mode
+6. Frontend detects mock mode and shows success message immediately
+7. User clicks "View My Subscription" → redirects to `/account/subscription.html`
 
 ### Webhook Events (POST /webhooks/stripe)
+
 - `checkout.session.completed` → Create Subscription + first week Orders
 - `invoice.paid` → Update period, generate next week Orders
 - `customer.subscription.updated` → Sync status changes
@@ -299,67 +319,75 @@ POST   /webhooks/stripe        # Handle Stripe events
 ## Navigation & Redirects
 
 ### After Login
+
 ```javascript
-if (user.role === 'admin') {
-  window.location.href = '/admin/dashboard.html';
+if (user.role === "admin") {
+  window.location.href = "/admin/dashboard.html";
 } else {
-  window.location.href = '/account/dashboard.html';
+  window.location.href = "/account/dashboard.html";
 }
 ```
 
 ### Customer Nav Bar
+
 ```
 [Omnifood logo]  [Dashboard] [Orders] [Subscription] [Settings] [Logout]
 ```
 
 ### Admin Nav Bar
+
 ```
 [Omnifood logo]  [Dashboard] [Meals] [Orders] [Users] [Logout]
 ```
 
 ### Page Protection
+
 ```javascript
 async function checkAuth() {
-  const res = await fetch('/api/v1/auth/me');
+  const res = await fetch("/api/v1/auth/me");
   if (!res.ok) {
-    window.location.href = '/login.html';
+    window.location.href = "/login.html";
     return null;
   }
   return res.json();
 }
 
 // For admin pages:
-if (user.role !== 'admin') {
-  window.location.href = '/account/dashboard.html';
+if (user.role !== "admin") {
+  window.location.href = "/account/dashboard.html";
 }
 ```
 
 ### Landing Page (index.html)
+
 The landing page works for all users (logged in or not) with dynamic navigation:
 
 **Navigation Behavior (auth.js):**
+
 - Not logged in: Shows "Login" and "Try for free" (register) links
 - Logged in: Shows "My Account" (links to role-based dashboard) and "Logout"
 
 **CTA Form Flow:**
+
 ```javascript
 // CTA form submission → redirect to register with prefilled data
-const ctaForm = document.querySelector('.cta-form');
-ctaForm.addEventListener('submit', (e) => {
+const ctaForm = document.querySelector(".cta-form");
+ctaForm.addEventListener("submit", (e) => {
   e.preventDefault();
-  const fullName = document.getElementById('full-name').value;
-  const email = document.getElementById('email').value;
+  const fullName = document.getElementById("full-name").value;
+  const email = document.getElementById("email").value;
   const params = new URLSearchParams({ name: fullName, email: email });
   window.location.href = `register.html?${params.toString()}`;
 });
 
 // Register page reads query params and prefills form
 const params = new URLSearchParams(window.location.search);
-document.getElementById('name').value = params.get('name') || '';
-document.getElementById('email').value = params.get('email') || '';
+document.getElementById("name").value = params.get("name") || "";
+document.getElementById("email").value = params.get("email") || "";
 ```
 
 **User Journey:**
+
 1. User visits index.html (landing page)
 2. Scrolls to CTA section, enters name/email, clicks "Sign up now"
 3. Redirects to register.html?name=John&email=john@example.com
@@ -373,12 +401,14 @@ document.getElementById('email').value = params.get('email') || '';
 ## Completed Tasks
 
 ### Phase 1: Project Setup ✅
+
 - [x] Initialize monorepo structure
 - [x] Setup Express backend with middleware
 - [x] Setup Prisma with PostgreSQL
 - [x] Create database schema (User, Address, Subscription, Meal, Order, OrderItem)
 
 ### Phase 2: Frontend ✅
+
 - [x] Landing page (index.html)
 - [x] Login page (login.html)
 - [x] Register page (register.html)
@@ -386,21 +416,25 @@ document.getElementById('email').value = params.get('email') || '';
 - [x] Auth JavaScript (js/auth.js)
 
 ### Phase 3: Backend Authentication ✅
+
 - [x] Validation schemas (Zod)
 - [x] Auth middleware (JWT verification)
 - [x] Auth controller (register, login, logout, me)
 - [x] Auth routes
 
 ### Phase 4: Meals API ✅
+
 - [x] Meals controller
 - [x] Meals routes (public)
 - [x] Admin routes (protected)
 
 ### Phase 5: Database Seeding ✅
+
 - [x] Seed script with admin user
 - [x] Sample meals data
 
 ### Phase 6: Database Schema Update ✅
+
 - [x] Configure PostgreSQL DATABASE_URL in .env
 - [x] Update schema.prisma provider from sqlite to postgresql
 - [x] Add `role` field to User model
@@ -411,11 +445,13 @@ document.getElementById('email').value = params.get('email') || '';
 - [x] Reseed database
 
 ### Phase 7: User Profile API ✅
+
 - [x] Zod schemas for validation (schemas/users.ts)
 - [x] Users controller (profile, password, addresses)
 - [x] Users routes (/api/v1/users)
 
 ### Phase 8: Customer Account Pages ✅
+
 - [x] account/dashboard.html + styles
 - [x] account/orders.html + styles
 - [x] account/subscription.html + styles
@@ -428,6 +464,7 @@ document.getElementById('email').value = params.get('email') || '';
 - [x] Dynamic navigation based on auth state
 
 ### Phase 9: Subscriptions API ✅
+
 - [x] Install Stripe SDK
 - [x] Subscriptions schemas (Zod)
 - [x] Subscriptions controller
@@ -437,6 +474,7 @@ document.getElementById('email').value = params.get('email') || '';
 - [x] js/checkout.js for Stripe integration
 
 ### Phase 10: Orders API ✅
+
 - [x] Orders schemas (Zod)
 - [x] Orders controller
 - [x] Orders routes
@@ -444,6 +482,7 @@ document.getElementById('email').value = params.get('email') || '';
 - [x] Meal customization logic (with 48hr cutoff)
 
 ### Phase 11: Stripe Webhooks ✅
+
 - [x] Webhook controller
 - [x] Webhook routes (with raw body parsing)
 - [x] Handle checkout.session.completed
@@ -452,6 +491,7 @@ document.getElementById('email').value = params.get('email') || '';
 - [x] Generate orders on payment
 
 ### Phase 12: Admin Dashboard ✅
+
 - [x] admin/dashboard.html (stats)
 - [x] admin/meals.html (CRUD)
 - [x] admin/orders.html (view/update)
@@ -460,6 +500,7 @@ document.getElementById('email').value = params.get('email') || '';
 - [x] js/admin.js for API calls
 
 ### Phase 13: Admin API Extensions ✅
+
 - [x] GET /admin/stats endpoint
 - [x] GET /admin/activity endpoint
 - [x] GET /admin/orders with filters
@@ -473,6 +514,7 @@ document.getElementById('email').value = params.get('email') || '';
 ## Remaining Tasks
 
 ### Phase 14: Deployment
+
 - [ ] Configure for production
 - [ ] Setup environment variables
 - [ ] Deploy to Railway/Render
@@ -482,11 +524,13 @@ document.getElementById('email').value = params.get('email') || '';
 ## Running the Project
 
 ### Start Backend (serves frontend too)
+
 ```bash
 cd backend && npm run dev
 ```
 
 ### Access
+
 - Landing page: http://localhost:3001/
 - Login: http://localhost:3001/login.html
 - Register: http://localhost:3001/register.html
@@ -495,10 +539,12 @@ cd backend && npm run dev
 - API Health: http://localhost:3001/api/health
 
 ### Admin Credentials
+
 - Email: admin@omnifood.com
 - Password: admin123
 
 ### Environment Variables
+
 ```bash
 # backend/.env
 DATABASE_URL="postgresql://user:password@localhost:5432/omnifood"
@@ -508,6 +554,7 @@ STRIPE_WEBHOOK_SECRET="whsec_..."
 ```
 
 ### Database Commands
+
 ```bash
 cd backend
 npx prisma studio          # Open database GUI
@@ -520,17 +567,17 @@ npx prisma migrate dev     # Run migrations
 
 ## Key Files Reference
 
-| File | Purpose |
-|------|---------|
-| `backend/src/index.ts` | Express server entry point |
-| `backend/src/controllers/auth.ts` | Auth logic |
-| `backend/src/controllers/users.ts` | Profile & address logic |
+| File                                       | Purpose                     |
+| ------------------------------------------ | --------------------------- |
+| `backend/src/index.ts`                     | Express server entry point  |
+| `backend/src/controllers/auth.ts`          | Auth logic                  |
+| `backend/src/controllers/users.ts`         | Profile & address logic     |
 | `backend/src/controllers/subscriptions.ts` | Stripe & subscription logic |
-| `backend/src/controllers/orders.ts` | Order management |
-| `backend/src/middleware/auth.ts` | JWT verification |
-| `backend/prisma/schema.prisma` | Database schema |
-| `backend/prisma/seed.ts` | Seed data |
-| `frontend/js/auth.js` | Frontend auth API calls |
-| `frontend/js/account.js` | Customer page API calls |
-| `frontend/js/admin.js` | Admin page API calls |
-| `frontend/js/checkout.js` | Stripe checkout logic |
+| `backend/src/controllers/orders.ts`        | Order management            |
+| `backend/src/middleware/auth.ts`           | JWT verification            |
+| `backend/prisma/schema.prisma`             | Database schema             |
+| `backend/prisma/seed.ts`                   | Seed data                   |
+| `frontend/js/auth.js`                      | Frontend auth API calls     |
+| `frontend/js/account.js`                   | Customer page API calls     |
+| `frontend/js/admin.js`                     | Admin page API calls        |
+| `frontend/js/checkout.js`                  | Stripe checkout logic       |

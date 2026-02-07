@@ -33,6 +33,7 @@ model Address {
   isDefault  Boolean  @default(false)
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
+  orders     Order[]
 
   @@index([userId])
 }
@@ -68,18 +69,21 @@ model Meal {
 }
 
 model Order {
-  id            String      @id @default(cuid())
-  userId        String
-  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  status        String      @default("pending") // pending, confirmed, preparing, delivered
-  deliveryDate  DateTime
-  totalAmount   Int         // in cents
+  id              String      @id @default(cuid())
+  userId          String
+  user            User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  addressId       String?
+  address         Address?    @relation(fields: [addressId], references: [id])
+  status          String      @default("pending") // pending, confirmed, preparing, delivered
+  deliveryDate    DateTime
+  totalAmount     Int         // in cents
   stripePaymentId String?
-  createdAt     DateTime    @default(now())
-  updatedAt     DateTime    @updatedAt
-  items         OrderItem[]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  items           OrderItem[]
 
   @@index([userId])
+  @@index([addressId])
 }
 
 model OrderItem {

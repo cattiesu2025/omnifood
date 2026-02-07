@@ -6,11 +6,28 @@ import { UpdateOrderInput } from '../schemas/orders'
 // 48 hour cutoff for customizing orders
 const CUTOFF_HOURS = 48
 
-// Get all orders for user
+// Get all orders for user (with optional date range filter)
 export const getOrders = async (req: AuthRequest, res: Response) => {
   try {
+    const { startDate, endDate } = req.query
+
+    const where: any = { userId: req.user!.id }
+
+    // Add date range filter if provided
+    if (startDate || endDate) {
+      where.deliveryDate = {}
+      if (startDate) {
+        where.deliveryDate.gte = new Date(startDate as string)
+      }
+      if (endDate) {
+        const end = new Date(endDate as string)
+        end.setHours(23, 59, 59, 999)
+        where.deliveryDate.lte = end
+      }
+    }
+
     const orders = await prisma.order.findMany({
-      where: { userId: req.user!.id },
+      where,
       include: {
         items: {
           include: {
@@ -25,11 +42,31 @@ export const getOrders = async (req: AuthRequest, res: Response) => {
             },
           },
         },
+        address: {
+          select: {
+            id: true,
+            street: true,
+            city: true,
+            state: true,
+            zipCode: true,
+          },
+        },
       },
-      orderBy: { deliveryDate: 'desc' },
+      orderBy: { deliveryDate: 'asc' },
     })
 
-    res.json({ orders })
+    // Add canCustomize flag (can edit orders for tomorrow onwards, not today)
+    const now = new Date()
+    const today = new Date(now)
+    today.setHours(0, 0, 0, 0)
+    const ordersWithFlags = orders.map((order) => {
+      const deliveryDay = new Date(order.deliveryDate)
+      deliveryDay.setHours(0, 0, 0, 0)
+      const canCustomize = deliveryDay > today && order.status === 'pending'
+      return { ...order, canCustomize }
+    })
+
+    res.json({ orders: ordersWithFlags })
   } catch (error) {
     console.error('Get orders error:', error)
     res.status(500).json({ error: 'Failed to get orders' })
@@ -65,19 +102,30 @@ export const getUpcomingOrders = async (req: AuthRequest, res: Response) => {
             },
           },
         },
+        address: {
+          select: {
+            id: true,
+            street: true,
+            city: true,
+            state: true,
+            zipCode: true,
+          },
+        },
       },
       orderBy: { deliveryDate: 'asc' },
     })
 
-    // Add canCustomize flag based on cutoff
+    // Add canCustomize flag (can edit orders for tomorrow onwards, not today)
+    const today = new Date(now)
+    today.setHours(0, 0, 0, 0)
     const ordersWithCustomizable = orders.map((order) => {
-      const cutoffTime = new Date(order.deliveryDate.getTime() - CUTOFF_HOURS * 60 * 60 * 1000)
-      const canCustomize = now < cutoffTime && order.status === 'pending'
+      const deliveryDay = new Date(order.deliveryDate)
+      deliveryDay.setHours(0, 0, 0, 0)
+      const canCustomize = deliveryDay > today && order.status === 'pending'
 
       return {
         ...order,
         canCustomize,
-        cutoffTime,
       }
     })
 
@@ -114,6 +162,15 @@ export const getOrder = async (req: AuthRequest, res: Response) => {
             },
           },
         },
+        address: {
+          select: {
+            id: true,
+            street: true,
+            city: true,
+            state: true,
+            zipCode: true,
+          },
+        },
       },
     })
 
@@ -122,16 +179,18 @@ export const getOrder = async (req: AuthRequest, res: Response) => {
       return
     }
 
-    // Check if order can be customized
+    // Check if order can be customized (can edit orders for tomorrow onwards, not today)
     const now = new Date()
-    const cutoffTime = new Date(order.deliveryDate.getTime() - CUTOFF_HOURS * 60 * 60 * 1000)
-    const canCustomize = now < cutoffTime && order.status === 'pending'
+    const today = new Date(now)
+    today.setHours(0, 0, 0, 0)
+    const deliveryDay = new Date(order.deliveryDate)
+    deliveryDay.setHours(0, 0, 0, 0)
+    const canCustomize = deliveryDay > today && order.status === 'pending'
 
     res.json({
       order: {
         ...order,
         canCustomize,
-        cutoffTime,
       },
     })
   } catch (error) {
@@ -144,7 +203,7 @@ export const getOrder = async (req: AuthRequest, res: Response) => {
 export const updateOrder = async (req: AuthRequest, res: Response) => {
   try {
     const { id } = req.params
-    const { items } = req.body as UpdateOrderInput
+    const { items, addressId } = req.body as UpdateOrderInput & { addressId?: string }
 
     const order = await prisma.order.findFirst({
       where: {
@@ -158,12 +217,15 @@ export const updateOrder = async (req: AuthRequest, res: Response) => {
       return
     }
 
-    // Check if within cutoff time
+    // Check if order is for today or past (can only edit orders for tomorrow onwards)
     const now = new Date()
-    const cutoffTime = new Date(order.deliveryDate.getTime() - CUTOFF_HOURS * 60 * 60 * 1000)
+    const today = new Date(now)
+    today.setHours(0, 0, 0, 0)
+    const deliveryDay = new Date(order.deliveryDate)
+    deliveryDay.setHours(0, 0, 0, 0)
 
-    if (now >= cutoffTime) {
-      res.status(400).json({ error: 'Order can no longer be customized (past 48hr cutoff)' })
+    if (deliveryDay <= today) {
+      res.status(400).json({ error: 'Cannot edit orders for today or past dates' })
       return
     }
 
@@ -186,7 +248,18 @@ export const updateOrder = async (req: AuthRequest, res: Response) => {
       return
     }
 
-    // Delete existing items and create new ones
+    // If addressId provided, validate it belongs to user
+    if (addressId) {
+      const address = await prisma.address.findFirst({
+        where: { id: addressId, userId: req.user!.id },
+      })
+      if (!address) {
+        res.status(400).json({ error: 'Invalid address' })
+        return
+      }
+    }
+
+    // Delete existing items, create new ones, and update addressId if provided
     await prisma.$transaction([
       prisma.orderItem.deleteMany({ where: { orderId: id } }),
       prisma.orderItem.createMany({
@@ -196,6 +269,7 @@ export const updateOrder = async (req: AuthRequest, res: Response) => {
           quantity: item.quantity,
         })),
       }),
+      ...(addressId ? [prisma.order.update({ where: { id }, data: { addressId } })] : []),
     ])
 
     // Fetch updated order
@@ -213,6 +287,15 @@ export const updateOrder = async (req: AuthRequest, res: Response) => {
                 imageUrl: true,
               },
             },
+          },
+        },
+        address: {
+          select: {
+            id: true,
+            street: true,
+            city: true,
+            state: true,
+            zipCode: true,
           },
         },
       },
@@ -281,4 +364,132 @@ export async function createOrdersForSubscription(
   }
 
   return orders
+}
+
+// Create a new order for a specific date
+export const createOrder = async (req: AuthRequest, res: Response) => {
+  try {
+    const { deliveryDate, items, addressId } = req.body
+
+    if (!deliveryDate || !items || !Array.isArray(items) || items.length === 0) {
+      res.status(400).json({ error: 'deliveryDate and items are required' })
+      return
+    }
+
+    if (!addressId) {
+      res.status(400).json({ error: 'addressId is required' })
+      return
+    }
+
+    // Validate address belongs to user
+    const address = await prisma.address.findFirst({
+      where: { id: addressId, userId: req.user!.id },
+    })
+    if (!address) {
+      res.status(400).json({ error: 'Invalid address' })
+      return
+    }
+
+    // Parse and validate delivery date
+    const delivery = new Date(deliveryDate)
+    delivery.setHours(12, 0, 0, 0) // Noon delivery
+
+    // Check if date is today or in the past (can only create orders for tomorrow onwards)
+    const now = new Date()
+    const today = new Date(now)
+    today.setHours(0, 0, 0, 0)
+    const deliveryDay = new Date(delivery)
+    deliveryDay.setHours(0, 0, 0, 0)
+
+    if (deliveryDay <= today) {
+      res.status(400).json({ error: 'Can only create orders for tomorrow or later' })
+      return
+    }
+
+    // Check if user has active subscription
+    const subscription = await prisma.subscription.findFirst({
+      where: {
+        userId: req.user!.id,
+        status: 'active',
+      },
+    })
+
+    if (!subscription) {
+      res.status(400).json({ error: 'Active subscription required to create orders' })
+      return
+    }
+
+    // Check if order already exists for this date
+    const existingOrder = await prisma.order.findFirst({
+      where: {
+        userId: req.user!.id,
+        deliveryDate: delivery,
+      },
+    })
+
+    if (existingOrder) {
+      res.status(400).json({ error: 'Order already exists for this date. Use edit instead.' })
+      return
+    }
+
+    // Validate all meals exist and are available
+    const mealIds = items.map((item: { mealId: string }) => item.mealId)
+    const meals = await prisma.meal.findMany({
+      where: {
+        id: { in: mealIds },
+        isAvailable: true,
+      },
+    })
+
+    if (meals.length !== mealIds.length) {
+      res.status(400).json({ error: 'One or more selected meals are not available' })
+      return
+    }
+
+    // Create the order
+    const order = await prisma.order.create({
+      data: {
+        userId: req.user!.id,
+        addressId,
+        deliveryDate: delivery,
+        totalAmount: 0, // Subscription-based
+        status: 'pending',
+        items: {
+          create: items.map((item: { mealId: string; quantity?: number }) => ({
+            mealId: item.mealId,
+            quantity: item.quantity || 1,
+          })),
+        },
+      },
+      include: {
+        items: {
+          include: {
+            meal: {
+              select: {
+                id: true,
+                name: true,
+                category: true,
+                calories: true,
+                imageUrl: true,
+              },
+            },
+          },
+        },
+        address: {
+          select: {
+            id: true,
+            street: true,
+            city: true,
+            state: true,
+            zipCode: true,
+          },
+        },
+      },
+    })
+
+    res.status(201).json({ order })
+  } catch (error) {
+    console.error('Create order error:', error)
+    res.status(500).json({ error: 'Failed to create order' })
+  }
 }
