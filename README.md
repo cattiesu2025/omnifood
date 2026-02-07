@@ -8,11 +8,11 @@ The landing page (`index.html`) and its core stylesheets (`general.css`, `style.
 
 ## Tech Stack
 
-**Frontend** - Static HTML, CSS, vanilla JavaScript
-**Backend** - Node.js, Express, TypeScript
-**Database** - PostgreSQL with Prisma ORM
-**Payments** - Stripe
-**Auth** - JWT (access + refresh tokens via HTTP-only cookies)
+- **Frontend** - Static HTML, CSS, vanilla JavaScript
+- **Backend** - Node.js, Express, TypeScript
+- **Database** - PostgreSQL with Prisma ORM
+- **Payments** - Stripe
+- **Auth** - JWT (access + refresh tokens via HTTP-only cookies)
 
 ## Project Structure
 
